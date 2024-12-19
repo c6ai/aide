@@ -30,6 +30,7 @@ import { ChatService } from '../common/aideAgentServiceImpl.js';
 import { ChatSlashCommandService, IAideAgentSlashCommandService } from '../common/aideAgentSlashCommands.js';
 import { IAideAgentVariablesService } from '../common/aideAgentVariables.js';
 import { ChatWidgetHistoryService, IAideAgentWidgetHistoryService } from '../common/aideAgentWidgetHistoryService.js';
+import { AideDevtoolsService, IAideDevtoolsService } from '../common/aideDevtoolsService.js';
 import { IAideAgentLMService, LanguageModelsService } from '../common/languageModels.js';
 import { IAideAgentLMStatsService, LanguageModelStatsService } from '../common/languageModelStats.js';
 import { IAideAgentLMToolsService, LanguageModelToolsService } from '../common/languageModelToolsService.js';
@@ -295,3 +296,4 @@ registerSingleton(IAideAgentCodeMapperService, CodeMapperService, InstantiationT
 registerSingleton(IAideAgentFloatingWidgetService, AideAgentFloatingWidgetService, InstantiationType.Delayed);
 registerSingleton(IAideAgentCodeEditingService, AideAgentCodeEditingService, InstantiationType.Delayed);
 registerSingleton(ISidecarService, SidecarService, InstantiationType.Delayed);
+registerSingleton(IAideDevtoolsService, AideDevtoolsService, InstantiationType.Delayed);

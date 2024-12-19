@@ -505,14 +505,16 @@ class BuiltinDynamicCompletions extends Disposable {
 				kind: CompletionItemKind.File,
 				sortText: '{', // after `z`
 				command: {
-					id: BuiltinDynamicCompletions.addReferenceCommand, title: '', arguments: [new ReferenceArgument(widget, {
-						id: 'vscode.file',
-						range: { startLineNumber: info.replace.startLineNumber, startColumn: info.replace.startColumn, endLineNumber: info.replace.endLineNumber, endColumn: info.replace.startColumn + insertText.length },
-						data: {
-							uri: resource,
-							range
-						}
-					})]
+					id: BuiltinDynamicCompletions.addReferenceCommand, title: '', arguments: [new ReferenceArgument(widget,
+						// This is the arg variable we need to pass to @rate references
+						{
+							id: 'vscode.file',
+							range: { startLineNumber: info.replace.startLineNumber, startColumn: info.replace.startColumn, endLineNumber: info.replace.endLineNumber, endColumn: info.replace.startColumn + insertText.length },
+							data: {
+								uri: resource,
+								range
+							}
+						})]
 				}
 			};
 		};
@@ -601,6 +603,7 @@ class BuiltinDynamicCompletions extends Disposable {
 
 	private cmdAddReference(arg: ReferenceArgument) {
 		// invoked via the completion command
+		// get the contibution for the dynamic variables and adds a reference
 		arg.widget.getContrib<ChatDynamicVariableModel>(ChatDynamicVariableModel.ID)?.addReference(arg.variable);
 	}
 }

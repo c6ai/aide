@@ -7,16 +7,16 @@ import * as vscode from 'vscode';
 // @ts-expect-error external
 import Devtools from './dist/standalone.js';
 import { proxy } from './proxy';
-import { DevtoolsStatus, InspectedElementPayload } from './types';
+import { InspectedElementPayload } from './types';
 
 export class ReactDevtoolsManager {
-	private _onStatusChange = new vscode.EventEmitter<DevtoolsStatus>();
+	private _onStatusChange = new vscode.EventEmitter<vscode.AideDevtoolsStatus>();
 	onStatusChange = this._onStatusChange.event;
 
 	private _onInspectedElementChange = new vscode.EventEmitter<InspectedElementPayload>();
 	onInspectedElementChange = this._onInspectedElementChange.event;
 
-	private _status: DevtoolsStatus = 'idle';
+	private _status: vscode.AideDevtoolsStatus = vscode.AideDevtoolsStatus.Idle;
 	get status() {
 		return this._status;
 	}
@@ -35,10 +35,11 @@ export class ReactDevtoolsManager {
 			.startServer(8097, 'localhost');
 	}
 
-	private updateStatus(_message: string, status: DevtoolsStatus) {
+	private updateStatus(_message: string, status: vscode.AideDevtoolsStatus) {
+		console.log('[AideDevtools] updateStatus', status);
 		this._status = status;
-		console.log('Update from devtools ', status);
 		this._onStatusChange.fire(status);
+		vscode.aideDevtools.setDevtoolsStatus(status);
 	}
 
 	private updateInspectedElement(payload: InspectedElementPayload) {

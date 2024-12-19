@@ -96,6 +96,7 @@ import './mainThreadAiRelatedInformation.js';
 import './mainThreadAiEmbeddingVector.js';
 import './mainThreadCSEvents.js';
 import './mainThreadSidecar.js';
+import './mainThreadAideDevtools.js';
 
 export class ExtensionPoints implements IWorkbenchContribution {
 

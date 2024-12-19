@@ -116,6 +116,7 @@ import { ExtHostCodeMapper } from './extHostCodeMapper.js';
 import { IExtHostCSAuthentication } from './extHostCSAuthentication.js';
 import { ExtHostCSEvents } from './extHostCSEvents.js';
 import { ExtHostSidecar } from './extHostSidecar.js';
+import { ExtHostAideDevtools } from './extHostAideDevtools.js';
 
 export interface IExtensionRegistries {
 	mine: ExtensionDescriptionRegistry;
@@ -233,6 +234,7 @@ export function createApiFactoryAndRegisterActors(accessor: ServicesAccessor): I
 	const extHostSpeech = rpcProtocol.set(ExtHostContext.ExtHostSpeech, new ExtHostSpeech(rpcProtocol));
 	const extHostModelSelection = rpcProtocol.set(ExtHostContext.ExtHostModelSelection, new ExtHostModelSelection(rpcProtocol));
 	const extHostCSEvents = rpcProtocol.set(ExtHostContext.ExtHostCSEvents, new ExtHostCSEvents(rpcProtocol));
+	const extHostAideDevtools = rpcProtocol.set(ExtHostContext.ExtHostAideDevtools, new ExtHostAideDevtools(rpcProtocol));
 	const extHostSidecar = rpcProtocol.set(ExtHostContext.ExtHostSidecar, new ExtHostSidecar(rpcProtocol));
 	const extHostEmbeddings = rpcProtocol.set(ExtHostContext.ExtHostEmbeddings, new ExtHostEmbeddings(rpcProtocol));
 
@@ -1609,6 +1611,20 @@ export function createApiFactoryAndRegisterActors(accessor: ServicesAccessor): I
 			},
 		};
 
+		// namespace: aideDevtools
+		const aideDevtools: typeof vscode.aideDevtools = {
+			setDevtoolsStatus(status) {
+				checkProposedApiEnabled(extension, 'aideDevtools');
+				console.log('extHostAideDevtools', extHostAideDevtools);
+				return extHostAideDevtools.setDevtoolsStatus(status);
+			},
+
+			onDidChangeInspecting(isInspecting) {
+				checkProposedApiEnabled(extension, 'aideDevtools');
+				return _asExtensionEvent(extHostAideDevtools.onDidChangeInspectingHost)(isInspecting);
+			},
+		};
+
 		return <typeof vscode>{
 			version: initData.version,
 			// namespaces
@@ -1631,6 +1647,7 @@ export function createApiFactoryAndRegisterActors(accessor: ServicesAccessor): I
 			notebooks,
 			scm,
 			sidecar,
+			aideDevtools,
 			speech,
 			tasks,
 			tests,
@@ -1882,6 +1899,7 @@ export function createApiFactoryAndRegisterActors(accessor: ServicesAccessor): I
 			LanguageModelError: extHostTypes.LanguageModelError,
 			AideAgentMode: extHostTypes.AideAgentMode,
 			AideAgentScope: extHostTypes.AideAgentScope,
+			AideDevtoolsStatus: extHostTypes.AideDevtoolsStatus,
 			ChatResponseCodeEditPart: extHostTypes.ChatResponseCodeEditPart,
 			NewSymbolName: extHostTypes.NewSymbolName,
 			NewSymbolNameTag: extHostTypes.NewSymbolNameTag,

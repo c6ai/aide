@@ -6,6 +6,7 @@
 import { localize } from '../../../../nls.js';
 import { RawContextKey } from '../../../../platform/contextkey/common/contextkey.js';
 import { ChatAgentLocation } from './aideAgentAgents.js';
+import { AideDevtoolsStatus, AideDevtoolsStatusType } from './aideDevtoolsService.js';
 
 export const CONTEXT_RESPONSE_VOTE = new RawContextKey<string>('aideAgentSessionResponseVote', '', { type: 'string', description: localize('interactiveSessionResponseVote', "When the response has been voted up, is set to 'up'. When voted down, is set to 'down'. Otherwise an empty string.") });
 export const CONTEXT_VOTE_UP_ENABLED = new RawContextKey<boolean>('aideAgentVoteUpEnabled', false, { type: 'boolean', description: localize('chatVoteUpEnabled', "True when the chat vote up action is enabled.") });
@@ -19,6 +20,8 @@ export const CONTEXT_RESPONSE = new RawContextKey<boolean>('aideAgentResponse', 
 export const CONTEXT_REQUEST = new RawContextKey<boolean>('aideAgentRequest', false, { type: 'boolean', description: localize('chatRequest', "The chat item is a request") });
 
 export const CONTEXT_CHAT_EDIT_APPLIED = new RawContextKey<boolean>('aideAgentEditApplied', false, { type: 'boolean', description: localize('chatEditApplied', "True when the chat text edits have been applied.") });
+
+export const CONTEXT_DEVTOOLS_STATUS = new RawContextKey<AideDevtoolsStatusType>('aideAgentDevtoolsStatus', AideDevtoolsStatus.Idle, { type: 'string', description: localize('chatDevtoolsStatus', "The current status of the chat devtools.") });
 
 export const CONTEXT_CHAT_INPUT_HAS_TEXT = new RawContextKey<boolean>('aideAgentInputHasText', false, { type: 'boolean', description: localize('interactiveInputHasText', "True when the chat input has text.") });
 export const CONTEXT_CHAT_INPUT_HAS_FOCUS = new RawContextKey<boolean>('aideAgentInputHasFocus', false, { type: 'boolean', description: localize('interactiveInputHasFocus', "True when the chat input has focus.") });

@@ -54,6 +54,7 @@ import { SaveReason } from '../../common/editor.js';
 import { IRevealOptions, ITreeItem, IViewBadge } from '../../common/views.js';
 import { IChatProgressResponseContent as IAideAgentProgressResponseContent } from '../../contrib/aideAgent/common/aideAgentModel.js';
 import { IAideAgentPlanStep, IAideAgentProgressStage, IChatCodeEdit, IChatEndResponse } from '../../contrib/aideAgent/common/aideAgentService.js';
+import { AideDevtoolsStatusType } from '../../contrib/aideAgent/common/aideDevtoolsService.js';
 import { SidecarDownloadStatus, SidecarRunningStatus } from '../../contrib/aideAgent/common/sidecarService.js';
 import { CallHierarchyItem } from '../../contrib/callHierarchy/common/callHierarchy.js';
 import { ChatAgentLocation, IChatAgentMetadata, IChatAgentRequest, IChatAgentResult } from '../../contrib/chat/common/chatAgents.js';
@@ -2985,6 +2986,15 @@ export interface MainThreadSidecarShape extends IDisposable {
 	$setDownloadStatus(status: SidecarDownloadStatus): void;
 }
 
+export interface ExtHostAideDevtoolsShape {
+	$onDidChangeInspecting(isInspecting: boolean): void;
+}
+
+export interface MainThreadAideDevtoolsShape extends IDisposable {
+	$setDevtoolsStatus(status: AideDevtoolsStatusType): void;
+}
+
+
 // --- proxy identifiers
 
 export const MainContext = {
@@ -3066,6 +3076,7 @@ export const MainContext = {
 	MainThreadModelSelection: createProxyIdentifier<MainThreadModelSelectionShape>('MainThreadModelSelection'),
 	MainThreadCSEvents: createProxyIdentifier<MainThreadCSEventsShape>('MainThreadCSEvents'),
 	MainThreadSidecar: createProxyIdentifier<MainThreadSidecarShape>('MainThreadSidecar'),
+	MainThreadAideDevtools: createProxyIdentifier<MainThreadAideDevtoolsShape>('MainThreadAideDevtools'),
 };
 
 export const ExtHostContext = {
@@ -3144,4 +3155,5 @@ export const ExtHostContext = {
 	ExtHostModelSelection: createProxyIdentifier<ExtHostModelSelectionShape>('ExtHostModelSelection'),
 	ExtHostCSEvents: createProxyIdentifier<ExtHostCSEventsShape>('ExtHostCSEvents'),
 	ExtHostSidecar: createProxyIdentifier<ExtHostSidecarShape>('ExtHostSidecar'),
+	ExtHostAideDevtools: createProxyIdentifier<ExtHostAideDevtoolsShape>('ExtHostAideDevtools'),
 };

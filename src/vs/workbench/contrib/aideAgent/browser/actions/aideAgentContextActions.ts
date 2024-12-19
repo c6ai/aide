@@ -19,7 +19,9 @@ import { IQuickPickItem } from '../../../../../platform/quickinput/common/quickI
 import { IEditorService } from '../../../../services/editor/common/editorService.js';
 import { ISymbolQuickPickItem } from '../../../search/browser/symbolsQuickAccess.js';
 import { ChatAgentLocation } from '../../common/aideAgentAgents.js';
+import { CONTEXT_DEVTOOLS_STATUS } from '../../common/aideAgentContextKeys.js';
 import { IAideAgentVariablesService } from '../../common/aideAgentVariables.js';
+import { AideDevtoolsStatus } from '../../common/aideDevtoolsService.js';
 import { IAideAgentWidgetService, IChatWidget } from '../aideAgent.js';
 import { CHAT_CATEGORY } from './aideAgentActions.js';
 
@@ -27,6 +29,7 @@ export function registerChatContextActions() {
 	registerAction2(AttachFileAction);
 	registerAction2(AttachSelectionAction);
 	registerAction2(TriggerContextProvider);
+	registerAction2(ToggleInspectingHostAction);
 }
 
 export type IChatContextQuickPickItem = IFileQuickPickItem | IDynamicVariableQuickPickItem | IStaticVariableQuickPickItem | IGotoSymbolQuickPickItem | ISymbolQuickPickItem | IQuickAccessQuickPickItem | IToolQuickPickItem;
@@ -168,5 +171,30 @@ class TriggerContextProvider extends Action2 {
 			widget.inputEditor.setPosition(new Position(1, 2));
 			suggestCtrl.triggerSuggest(undefined, true);
 		}
+	}
+}
+
+class ToggleInspectingHostAction extends Action2 {
+	static readonly ID = 'workbench.action.aideAgent.toggleInspectingHost';
+
+	constructor() {
+		super({
+			id: TriggerContextProvider.ID,
+			title: localize2('workbench.action.aideAgent.toggleInspectingHost.label', "Select a React element in the page to inspect it"),
+			f1: false,
+			category: CHAT_CATEGORY,
+			icon: Codicon.inspect,
+			menu: [
+				{
+					id: MenuId.AideAgentInput,
+					group: 'navigation',
+					when: CONTEXT_DEVTOOLS_STATUS.isEqualTo(AideDevtoolsStatus.DevtoolsConnected)
+				}
+			]
+		});
+	}
+
+	override async run(accessor: ServicesAccessor, ...args: any[]): Promise<void> {
+		console.log('hello');
 	}
 }

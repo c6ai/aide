@@ -3,8 +3,6 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-export type DevtoolsStatus = 'server-connected' | 'devtools-connected' | 'error' | 'idle';
-
 export type InspectedElementPayload =
 	| InspectElementError
 	| InspectElementFullData
@@ -47,7 +45,6 @@ export type InspectElementNotFound = {
 	responseID: number;
 	type: 'not-found';
 };
-
 
 
 type SerializedElement = {

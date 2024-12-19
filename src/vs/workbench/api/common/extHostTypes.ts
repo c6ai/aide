@@ -4733,6 +4733,16 @@ export enum SidecarRunningStatus {
 	Restarting = 2,
 	Connected = 3
 }
+
+export enum AideDevtoolsStatus {
+	Idle = 'idle',
+	ServerConnected = 'server-connected',
+	DevtoolsConnected = 'devtools-connected',
+	Error = 'error',
+}
+
+export type AideDevtoolsStatusType = `${AideDevtoolsStatus}`;
+
 //#endregion
 
 //#region ai
