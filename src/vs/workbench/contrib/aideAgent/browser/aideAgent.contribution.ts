@@ -30,7 +30,7 @@ import { ChatService } from '../common/aideAgentServiceImpl.js';
 import { ChatSlashCommandService, IAideAgentSlashCommandService } from '../common/aideAgentSlashCommands.js';
 import { IAideAgentVariablesService } from '../common/aideAgentVariables.js';
 import { ChatWidgetHistoryService, IAideAgentWidgetHistoryService } from '../common/aideAgentWidgetHistoryService.js';
-import { AideDevtoolsService, IAideDevtoolsService } from '../common/aideDevtoolsService.js';
+import { IAideDevtoolsService } from '../common/aideDevtoolsService.js';
 import { IAideAgentLMService, LanguageModelsService } from '../common/languageModels.js';
 import { IAideAgentLMStatsService, LanguageModelStatsService } from '../common/languageModelStats.js';
 import { IAideAgentLMToolsService, LanguageModelToolsService } from '../common/languageModelToolsService.js';
@@ -60,6 +60,7 @@ import { ChatCompatibilityNotifier, ChatExtensionPointHandler } from './aideAgen
 import { ChatResponseAccessibleView } from './aideAgentResponseAccessibleView.js';
 import { ChatVariablesService } from './aideAgentVariables.js';
 import { ChatWidgetService } from './aideAgentWidget.js';
+import { AideDevtoolsService } from './aideDevtoolsServiceImpl.js';
 import { AideAgentCodeBlockContextProviderService } from './codeBlockContextProviderService.js';
 import './contrib/aideAgentContextAttachments.js';
 import './contrib/aideAgentInputCompletions.js';

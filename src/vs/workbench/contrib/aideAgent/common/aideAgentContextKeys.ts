@@ -22,6 +22,7 @@ export const CONTEXT_REQUEST = new RawContextKey<boolean>('aideAgentRequest', fa
 export const CONTEXT_CHAT_EDIT_APPLIED = new RawContextKey<boolean>('aideAgentEditApplied', false, { type: 'boolean', description: localize('chatEditApplied', "True when the chat text edits have been applied.") });
 
 export const CONTEXT_DEVTOOLS_STATUS = new RawContextKey<AideDevtoolsStatusType>('aideAgentDevtoolsStatus', AideDevtoolsStatus.Idle, { type: 'string', description: localize('chatDevtoolsStatus', "The current status of the chat devtools.") });
+export const CONTEXT_DEVTOOLS_IS_WEBVIEW_VISIBLE = new RawContextKey<boolean>('aideAgentDevtoolsIsWebviewVisible', false, { type: 'boolean', description: localize('chatDevtoolsIsWebviewVisible', "Wether the devtools webview is visible.") });
 
 export const CONTEXT_CHAT_INPUT_HAS_TEXT = new RawContextKey<boolean>('aideAgentInputHasText', false, { type: 'boolean', description: localize('interactiveInputHasText', "True when the chat input has text.") });
 export const CONTEXT_CHAT_INPUT_HAS_FOCUS = new RawContextKey<boolean>('aideAgentInputHasFocus', false, { type: 'boolean', description: localize('interactiveInputHasFocus', "True when the chat input has focus.") });

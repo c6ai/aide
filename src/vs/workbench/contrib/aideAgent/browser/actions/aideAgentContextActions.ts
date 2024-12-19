@@ -15,11 +15,12 @@ import { IGotoSymbolQuickPickItem } from '../../../../../editor/contrib/quickAcc
 import { SuggestController } from '../../../../../editor/contrib/suggest/browser/suggestController.js';
 import { localize2 } from '../../../../../nls.js';
 import { Action2, MenuId, registerAction2 } from '../../../../../platform/actions/common/actions.js';
+import { ContextKeyExpr } from '../../../../../platform/contextkey/common/contextkey.js';
 import { IQuickPickItem } from '../../../../../platform/quickinput/common/quickInput.js';
 import { IEditorService } from '../../../../services/editor/common/editorService.js';
 import { ISymbolQuickPickItem } from '../../../search/browser/symbolsQuickAccess.js';
 import { ChatAgentLocation } from '../../common/aideAgentAgents.js';
-import { CONTEXT_DEVTOOLS_STATUS } from '../../common/aideAgentContextKeys.js';
+import { CONTEXT_DEVTOOLS_IS_WEBVIEW_VISIBLE, CONTEXT_DEVTOOLS_STATUS } from '../../common/aideAgentContextKeys.js';
 import { IAideAgentVariablesService } from '../../common/aideAgentVariables.js';
 import { AideDevtoolsStatus } from '../../common/aideDevtoolsService.js';
 import { IAideAgentWidgetService, IChatWidget } from '../aideAgent.js';
@@ -179,7 +180,7 @@ class ToggleInspectingHostAction extends Action2 {
 
 	constructor() {
 		super({
-			id: TriggerContextProvider.ID,
+			id: ToggleInspectingHostAction.ID,
 			title: localize2('workbench.action.aideAgent.toggleInspectingHost.label', "Select a React element in the page to inspect it"),
 			f1: false,
 			category: CHAT_CATEGORY,
@@ -188,7 +189,8 @@ class ToggleInspectingHostAction extends Action2 {
 				{
 					id: MenuId.AideAgentInput,
 					group: 'navigation',
-					when: CONTEXT_DEVTOOLS_STATUS.isEqualTo(AideDevtoolsStatus.DevtoolsConnected)
+					when: ContextKeyExpr.and(CONTEXT_DEVTOOLS_STATUS.isEqualTo(AideDevtoolsStatus.DevtoolsConnected), CONTEXT_DEVTOOLS_IS_WEBVIEW_VISIBLE),
+					order: 2
 				}
 			]
 		});
