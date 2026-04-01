@@ -167,7 +167,7 @@
     "style-loader": "^4.0.0"
   },
   "dependencies": {
-    "@google-cloud/storage": "^7.0.1",
+    "@google-cloud/storage": "^7.19.0",
     "diff": "^5.1.0",
     "http-proxy": "^1.18.1",
     "js-levenshtein": "^1.1.6",
